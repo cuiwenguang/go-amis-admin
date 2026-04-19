@@ -1,0 +1,18 @@
+server:
+  port: 8080
+  mode: debug
+
+database:
+  type: sqlite
+  path: data.db
+
+menu:
+  items:
+    - label: "首页"
+      icon: "fa fa-home"
+      url: "/"
+    - label: "用户管理"
+      icon: "fa fa-users"
+      children:
+        - label: "用户列表"
+          url: "/user"
