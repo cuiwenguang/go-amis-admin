@@ -70,16 +70,6 @@
                         ]
                     },
                     footer: 'Copyright © 2026',
-                    asideBefore: [
-                        {
-                            "type": "nav",
-                            "stacked": true,
-                            "source": {
-                                "method": "get",
-                                "url": "/api/menu"
-                            }
-                        }
-                    ],
                     homePage: '/',
                     pages: [
                         {
@@ -265,10 +255,10 @@
                     let body;
                     let requestUrl = url;
 
-                    getHeader: function getHeader(headers) {
+                    function getHeader(headers) {
                         headers['Content-Type'] = 'application/json';
                         return headers;
-                    };
+                    }
 
                     if (data && method !== 'post' && method !== 'put' && method !== 'patch') {
                         for (let key in data) {

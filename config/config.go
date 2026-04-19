@@ -7,10 +7,10 @@ import (
 )
 
 type MenuItem struct {
-	Label    string       `yaml:"label"`
-	Icon     string       `yaml:"icon"`
-	URL      string       `yaml:"url"`
-	Children []MenuItem `yaml:"children"`
+	Label    string     `yaml:"label" json:"label"`
+	Icon     string     `yaml:"icon" json:"icon,omitempty"`
+	URL      string     `yaml:"url" json:"url,omitempty"`
+	Children []MenuItem `yaml:"children" json:"children,omitempty"`
 }
 
 type DatabaseConfig struct {
