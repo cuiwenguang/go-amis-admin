@@ -13,15 +13,15 @@ func InitRouter() {
 
 	Router.Static("/static", "./amis")
 
-	Router.GET("/", func(c *gin.Context) {
-		c.File("./amis/index.html")
-	})
-
 	Router.GET("/api/menu", func(c *gin.Context) {
 		c.JSON(200, gin.H{
 			"status": 0,
 			"data":   config.AppConfig.Menu.Items,
 		})
+	})
+
+	Router.NoRoute(func(c *gin.Context) {
+		c.File("./amis/index.html")
 	})
 }
 

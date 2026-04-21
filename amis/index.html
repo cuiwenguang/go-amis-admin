@@ -230,6 +230,51 @@
             let root = document.getElementById('root');
             amis.embed(root, appSchema, {
                 location: history.location
+            }, {
+                fetcher: function (options) {
+                    let {url, method, data, config} = options;
+                    method = method ? method : 'get';
+                    method = method.toLowerCase();
+                    
+                    let fetchOptions = {
+                        method: method,
+                        credentials: 'include'
+                    };
+
+                    if (data && (method === 'post' || method === 'put' || method === 'patch')) {
+                        fetchOptions.headers = {
+                            'Content-Type': 'application/json'
+                        };
+                        fetchOptions.body = JSON.stringify(data);
+                    }
+
+                    if (data && method === 'get') {
+                        let params = new URLSearchParams();
+                        for (let key in data) {
+                            if (data[key] !== undefined && data[key] !== null && data[key] !== '') {
+                                params.append(key, data[key]);
+                            }
+                        }
+                        let queryString = params.toString();
+                        if (queryString) {
+                            url += (url.indexOf('?') === -1 ? '?' : '&') + queryString;
+                        }
+                    }
+
+                    return fetch(url, fetchOptions)
+                        .then(response => response.json())
+                        .then(data => {
+                            return {
+                                status: data.status || 0,
+                                msg: data.msg || data.message || '',
+                                data: data.data || {},
+                                total: data.total
+                            };
+                        });
+                },
+                isCancel: function () {
+                    return false;
+                }
             });
         })();
     </script>

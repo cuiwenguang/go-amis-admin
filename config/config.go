@@ -9,7 +9,7 @@ import (
 type MenuItem struct {
 	Label    string     `yaml:"label" json:"label"`
 	Icon     string     `yaml:"icon" json:"icon,omitempty"`
-	URL      string     `yaml:"url" json:"url,omitempty"`
+	To       string     `yaml:"url" json:"to,omitempty"`
 	Children []MenuItem `yaml:"children" json:"children,omitempty"`
 }
 
