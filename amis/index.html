@@ -69,12 +69,30 @@
                     ]
                 },
                 footer: 'Copyright © 2026',
+                asideBefore: [
+                    {
+                        type: 'nav',
+                        stacked: true,
+                        source: {
+                            links: [
+                                {
+                                    label: '首页',
+                                    to: '/',
+                                    icon: 'fa fa-home'
+                                },
+                                {
+                                    label: '用户管理',
+                                    to: '/user',
+                                    icon: 'fa fa-users'
+                                }
+                            ]
+                        }
+                    }
+                ],
                 homePage: '/',
                 pages: [
                     {
-                        label: '首页',
                         url: '/',
-                        icon: 'fa fa-home',
                         schema: {
                             type: 'page',
                             title: '首页',
@@ -85,9 +103,7 @@
                         }
                     },
                     {
-                        label: '用户管理',
                         url: '/user',
-                        icon: 'fa fa-users',
                         schema: {
                             type: 'page',
                             title: '用户管理',

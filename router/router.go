@@ -17,6 +17,7 @@ func InitRouter() {
 		c.JSON(200, gin.H{
 			"status": 0,
 			"data":   config.AppConfig.Menu.Items,
+			"links":  config.AppConfig.Menu.Items,
 		})
 	})
 
