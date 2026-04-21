@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Amis Admin</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="stylesheet" href="https://unpkg.com/amis@3.0.0/sdk/sdk.css" />
+    <link rel="stylesheet" href="https://unpkg.com/amis@3.0.0/sdk/helper.css" />
+    <link rel="stylesheet" href="https://unpkg.com/amis@3.0.0/sdk/iconfont.css" />
+    <link rel="stylesheet" href="https://unpkg.com/font-awesome@4.7.0/css/font-awesome.min.css" />
+    <script src="https://unpkg.com/amis@3.0.0/sdk/sdk.js"></script>
+    <script src="https://unpkg.com/history@4.10.1/umd/history.min.js"></script>
+    <style>
+        html, body, .app-wrapper {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .amis-scope {
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="root" class="app-wrapper"></div>
+    <script>
+        (function () {
+            let amis = amisRequire('amis/embed');
+            let history = History.createBrowserHistory();
+
+            const appSchema = {
+                type: 'app',
+                brandName: 'Amis Admin',
+                header: {
+                    type: 'flex',
+                    justify: 'flex-end',
+                    items: [
+                        {
+                            type: 'dropdown-button',
+                            label: 'Admin',
+                            btnClassName: 'btn-default',
+                            closeOnClick: true,
+                            icon: 'fa fa-user-circle',
+                            buttons: [
+                                {
+                                    label: '退出',
+                                    type: 'button',
+                                    actionType: 'dialog',
+                                    dialog: {
+                                        title: '系统提示',
+                                        body: '确定要退出登录吗？',
+                                        actions: [
+                                            {
+                                                label: '取消',
+                                                actionType: 'close'
+                                            },
+                                            {
+                                                label: '确定',
+                                                actionType: 'close',
+                                                primary: true
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                footer: 'Copyright © 2026',
+                homePage: '/',
+                pages: [
+                    {
+                        label: '首页',
+                        url: '/',
+                        icon: 'fa fa-home',
+                        schema: {
+                            type: 'page',
+                            title: '首页',
+                            body: {
+                                type: 'tpl',
+                                tpl: '<div style="text-align: center; padding: 50px;"><h1>欢迎使用 Amis Admin</h1><p>基于 Go + Amis 快速开发平台</p></div>'
+                            }
+                        }
+                    },
+                    {
+                        label: '用户管理',
+                        url: '/user',
+                        icon: 'fa fa-users',
+                        schema: {
+                            type: 'page',
+                            title: '用户管理',
+                            body: {
+                                type: 'crud',
+                                name: 'user',
+                                api: '/api/user',
+                                syncLocation: false,
+                                defaultParams: {
+                                    page: 1,
+                                    perPage: 10
+                                },
+                                perPageAvailable: [10, 20, 50, 100],
+                                headerToolbar: [
+                                    {
+                                        type: 'button',
+                                        label: '新增',
+                                        icon: 'fa fa-plus',
+                                        level: 'primary',
+                                        actionType: 'dialog',
+                                        dialog: {
+                                            title: '新增用户',
+                                            body: {
+                                                type: 'form',
+                                                api: {
+                                                    method: 'post',
+                                                    url: '/api/user'
+                                                },
+                                                body: [
+                                                    {
+                                                        type: 'input-text',
+                                                        name: 'name',
+                                                        label: '姓名',
+                                                        required: true
+                                                    },
+                                                    {
+                                                        type: 'input-email',
+                                                        name: 'email',
+                                                        label: '邮箱',
+                                                        required: true
+                                                    },
+                                                    {
+                                                        type: 'input-text',
+                                                        name: 'phone',
+                                                        label: '电话'
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    'reload'
+                                ],
+                                columns: [
+                                    {
+                                        name: 'id',
+                                        label: 'ID',
+                                        sortable: true
+                                    },
+                                    {
+                                        name: 'name',
+                                        label: '姓名',
+                                        sortable: true
+                                    },
+                                    {
+                                        name: 'email',
+                                        label: '邮箱'
+                                    },
+                                    {
+                                        name: 'phone',
+                                        label: '电话'
+                                    },
+                                    {
+                                        name: 'createdAt',
+                                        label: '创建时间',
+                                        type: 'datetime'
+                                    },
+                                    {
+                                        type: 'operation',
+                                        label: '操作',
+                                        buttons: [
+                                            {
+                                                type: 'button',
+                                                label: '编辑',
+                                                level: 'link',
+                                                actionType: 'dialog',
+                                                dialog: {
+                                                    title: '编辑用户',
+                                                    body: {
+                                                        type: 'form',
+                                                        api: {
+                                                            method: 'put',
+                                                            url: '/api/user/${id}'
+                                                        },
+                                                        initApi: {
+                                                            method: 'get',
+                                                            url: '/api/user/${id}'
+                                                        },
+                                                        body: [
+                                                            {
+                                                                type: 'input-text',
+                                                                name: 'name',
+                                                                label: '姓名',
+                                                                required: true
+                                                            },
+                                                            {
+                                                                type: 'input-email',
+                                                                name: 'email',
+                                                                label: '邮箱',
+                                                                required: true
+                                                            },
+                                                            {
+                                                                type: 'input-text',
+                                                                name: 'phone',
+                                                                label: '电话'
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                type: 'button',
+                                                label: '删除',
+                                                level: 'danger',
+                                                actionType: 'ajax',
+                                                confirmText: '确定要删除该用户吗？',
+                                                api: {
+                                                    method: 'delete',
+                                                    url: '/api/user/${id}'
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            };
+
+            let root = document.getElementById('root');
+            amis.embed(root, appSchema, {
+                location: history.location
+            }, {
+                fetcher: function (options) {
+                    let {url, method, data, config} = options;
+                    method = method ? method : 'get';
+                    method = method.toLowerCase();
+                    
+                    let fetchOptions = {
+                        method: method,
+                        credentials: 'include'
+                    };
+
+                    if (data && (method === 'post' || method === 'put' || method === 'patch')) {
+                        fetchOptions.headers = {
+                            'Content-Type': 'application/json'
+                        };
+                        fetchOptions.body = JSON.stringify(data);
+                    }
+
+                    if (data && method === 'get') {
+                        let params = new URLSearchParams();
+                        for (let key in data) {
+                            if (data[key] !== undefined && data[key] !== null && data[key] !== '') {
+                                params.append(key, data[key]);
+                            }
+                        }
+                        let queryString = params.toString();
+                        if (queryString) {
+                            url += (url.indexOf('?') === -1 ? '?' : '&') + queryString;
+                        }
+                    }
+
+                    return fetch(url, fetchOptions)
+                        .then(response => response.json())
+                        .then(data => {
+                            return {
+                                status: data.status || 0,
+                                msg: data.msg || data.message || '',
+                                data: data.data || {},
+                                total: data.total
+                            };
+                        });
+                },
+                isCancel: function () {
+                    return false;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
